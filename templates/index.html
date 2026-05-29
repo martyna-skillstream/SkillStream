@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkillStream - Platforma Kursów</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="SkillStream Logo" height="40" class="me-2 rounded">
+                <strong>SkillStream</strong>
+            </a>
+            <div class="d-flex">
+                {% if 'username' in session %}
+                    <span class="navbar-text text-white me-3">Witaj, <b>{{ session['username'] }}</b>!</span>
+                    <a href="/add_course" class="btn btn-light btn-sm me-2">Dodaj kurs</a>
+                    <a href="/logout" class="btn btn-outline-light btn-sm">Wyloguj się</a>
+                {% else %}
+                    <a href="/login" class="btn btn-outline-light btn-sm me-2">Zaloguj się</a>
+                    <a href="/register" class="btn btn-light btn-sm">Zarejestruj się</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="mb-4 text-center">Dostępne kursy na platformie</h2>
+        
+        <div class="row">
+            {% for course in courses %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ course.title }}</h5>
+                        <p class="card-text">{{ course.description }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <button class="btn btn-sm btn-outline-primary w-100">Rozpocznij naukę</button>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center text-muted mt-4">
+                <h4>Brak dostępnych kursów. Bądź pierwszym, który coś doda!</h4>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj kurs - SkillStream</title>
+</head>
+<body>
+    <h2>Dodaj nowy kurs do platformy</h2>
+    <form method="POST" action="/add_course">
+        <label>Tytuł kursu:</label><br>
+        <input type="text" name="title" required><br><br>
+        
+        <label>Opis kursu:</label><br>
+        <textarea name="description" rows="4" cols="50" required></textarea><br><br>
+        
+        <button type="submit">Dodaj kurs</button>
+    </form>
+    <br>
+    <a href="/">Powrót do strony głównej</a>
+</body>
+</html>
